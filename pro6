@@ -1,0 +1,28 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+
+data = {
+    'StudyHours': [1,2,3,4,5,6,7,8,9,10],
+    'Result': [0,0,0,0,1,1,1,1,1,1]
+}
+
+df = pd.DataFrame(data)
+X = df[['StudyHours']]
+y = df['Result']
+
+model = LogisticRegression()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+print("Predictions:", y_pred.tolist())
+
+plt.scatter(X, y, color='blue', label='Actual Data')
+plt.plot(X, model.predict_proba(X)[:,1], color='red', label='Logistic Curve')
+
+plt.title("Logistic Regression: Study Hours vs Pass/Fail")
+plt.xlabel("Study Hours")
+plt.ylabel("Probability of Passing")
+plt.legend()
+plt.grid(True)
+plt.show()

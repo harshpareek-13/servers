@@ -1,0 +1,30 @@
+import pandas as pd
+
+data = {
+    'Name': ['Riya','Karan',None,'Meena','Amit',None,'Sneha','Vikas','Neha','Tina'],
+    'Age': [28,30,22,None,26,21,None,24,29,None],
+    'Gender': ['F','M','M','F','M','M','F','M','F','F'],
+    'Score': [91,None,76,84,89,95,None,88,93,90]
+}
+
+df = pd.DataFrame(data)
+df.to_csv('raw_data.csv', index=False)
+
+df = pd.read_csv('raw_data.csv')
+print("First 5 rows of the dataset:")
+print(df.head())
+
+print("\nData after dropping rows with missing values:")
+print(df.dropna())
+
+print("\nMissing values in each column:")
+print(df.isnull().sum())
+
+df['Name'] = df['Name'].fillna('Arun')
+df['Age'] = df['Age'].fillna(21)
+
+print("\nData after filling missing values:")
+print(df)
+
+df.to_csv('cleaned_data.csv', index=False)
+print("\nCleaned data saved to 'cleaned_data.csv'.")

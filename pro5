@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+data = {
+    'Experience': [1,2,3,4,5,6,8,10],
+    'Salary': [25000,30000,35000,40000,45000,50000,60000,70000]
+}
+
+df = pd.DataFrame(data)
+X = df[['Experience']]
+y = df['Salary']
+
+model = LinearRegression()
+model.fit(X, y)
+
+new_data = pd.DataFrame({'Experience': [7]})
+predicted_salary = model.predict(new_data)
+
+print(f"Predicted Salary for 7 years experience: ₹{predicted_salary[0]:.2f}")
+
+plt.scatter(X['Experience'], y, color='blue', label='Actual Data')
+plt.plot(X['Experience'], model.predict(X), color='red', label='Regression Line')
+plt.scatter(7, predicted_salary[0], color='green', s=100, label='Predicted (7 yrs)')
+
+plt.title("Salary Prediction based on Experience")
+plt.xlabel("Years of Experience")
+plt.ylabel("Salary (₹)")
+plt.legend()
+plt.grid(True)
+plt.show()
